@@ -17,12 +17,22 @@ spec:
     type: parentbased_traceidratio
     argument: "1"
   java:
-    image: ghcr.io/open-telemetry/opentelemetry-operator/autoinstrumentation-java:latest
+    image: dhi.io/opentelemetry-autoinstrumentation-java:2.32.0
     env:
       - name: OTEL_SERVICE_NAME
         valueFrom:
           fieldRef:
             fieldPath: metadata.labels['app.kubernetes.io/name']
+      - name: OTEL_JAVA_EXPERIMENTAL_SPAN_STACKTRACE_MIN_DURATION	
+        value: 0ms	
+      - name: OTEL_INFERRED_SPANS_ENABLED	
+        value: 'true'	
+      - name: OTEL_INFERRED_SPANS_LOGGING_ENABLED	
+        value: 'false'	
+      - name: OTEL_INFERRED_SPANS_INCLUDED_CLASSES	
+        value: net.kubeworks.*	
+      - name: OTEL_INFERRED_SPANS_SAMPLING_INTERVAL	
+        value: 50ms
   python:
     image: ghcr.io/open-telemetry/opentelemetry-operator/autoinstrumentation-python:0.60b1
     env:
