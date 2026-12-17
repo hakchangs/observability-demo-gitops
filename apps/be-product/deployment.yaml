@@ -21,7 +21,7 @@ spec:
         - name: harbor-credentials
       containers:
         - name: be-product
-          image: harbor.platform.local/app/be-product:e7d2468c
+          image: harbor.platform.local/app/be-product:20718225
           ports:
             - containerPort: 8080
           env:
